@@ -26,6 +26,9 @@ function shakeTree() {
     tree.classList.remove('shake');
     void tree.getBoundingClientRect();
     tree.classList.add('shake');
+    star.classList.remove('twinkle');
+    void star.getBoundingClientRect();
+    star.classList.add('twinkle');
     if (navigator.vibrate) navigator.vibrate([40, 30, 40, 30, 40]);
 }
 
@@ -41,6 +44,7 @@ function drawTree() {
     }
 
     tree.classList.remove('shake');
+    star.classList.remove('twinkle');
     spiral.style.strokeDashoffset = length;
     star.setAttribute('visibility', 'hidden');
     star.setAttribute('fill-opacity', '0');
