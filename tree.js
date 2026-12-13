@@ -1,5 +1,4 @@
 const spiral = document.getElementById('spiral');
-const replay = document.getElementById('replay');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const points = 1400;
 const turns = 7;
@@ -37,6 +36,5 @@ function drawTree() {
     animationId = requestAnimationFrame(drawFrame);
 }
 
-replay.addEventListener('click', drawTree);
 reducedMotion.addEventListener('change', drawTree);
 drawTree();
