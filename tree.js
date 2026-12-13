@@ -16,22 +16,41 @@ for (let i = 0; i <= points; i++) {
 spiral.setAttribute('d', path);
 const length = spiral.getTotalLength();
 spiral.style.strokeDasharray = length;
+const star = document.getElementById('star');
+const starLength = star.getTotalLength();
+star.style.strokeDasharray = starLength;
 let animationId;
 
 function drawTree() {
     cancelAnimationFrame(animationId);
     if (reducedMotion.matches) {
         spiral.style.strokeDashoffset = '0';
+        star.style.strokeDashoffset = '0';
+        star.setAttribute('fill-opacity', '1');
+        star.setAttribute('visibility', 'visible');
         return;
     }
 
     spiral.style.strokeDashoffset = length;
+    star.setAttribute('visibility', 'hidden');
+    star.setAttribute('fill-opacity', '0');
+    star.style.strokeDashoffset = starLength;
+    const treeTime = 8000;
+    const starTime = 1500;
     let start;
     function drawFrame(timestamp) {
         if (start === undefined) start = timestamp;
-        const progress = Math.min((timestamp - start) / 8000, 1);
+        const progress = Math.min((timestamp - start) / treeTime, 1);
         spiral.style.strokeDashoffset = length * (1 - progress);
-        if (progress < 1) animationId = requestAnimationFrame(drawFrame);
+        let done = progress === 1;
+        if (done) {
+            const p = Math.min((timestamp - start - treeTime) / starTime, 1);
+            star.setAttribute('visibility', 'visible');
+            star.style.strokeDashoffset = starLength * (1 - p);
+            star.setAttribute('fill-opacity', p);
+            done = p === 1;
+        }
+        if (!done) animationId = requestAnimationFrame(drawFrame);
     }
     animationId = requestAnimationFrame(drawFrame);
 }
