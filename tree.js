@@ -43,10 +43,11 @@ function drawTree() {
     tree.classList.remove('shake');
     spiral.style.strokeDashoffset = length;
     star.setAttribute('visibility', 'hidden');
-    star.setAttribute('fill-opacity', '1');
+    star.setAttribute('fill-opacity', '0');
     star.style.strokeDashoffset = starLength;
     const treeTime = 8000;
     const starTime = 1500;
+    const fillTime = 800;
     let start;
     function drawFrame(timestamp) {
         if (start === undefined) start = timestamp;
@@ -57,7 +58,10 @@ function drawTree() {
             const p = Math.min((timestamp - start - treeTime) / starTime, 1);
             star.setAttribute('visibility', 'visible');
             star.style.strokeDashoffset = starLength * (1 - p);
-            done = p === 1;
+            let f = 0;
+            if (p === 1) f = Math.min((timestamp - start - treeTime - starTime) / fillTime, 1);
+            star.setAttribute('fill-opacity', f);
+            done = f === 1;
         }
         if (!done) animationId = requestAnimationFrame(drawFrame);
         else shakeTree();
