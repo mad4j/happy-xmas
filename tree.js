@@ -19,7 +19,16 @@ spiral.style.strokeDasharray = length;
 const star = document.getElementById('star');
 const starLength = star.getTotalLength();
 star.style.strokeDasharray = starLength;
+const tree = document.querySelector('svg');
 let animationId;
+
+function shakeTree() {
+    tree.classList.remove('shake');
+    void tree.getBoundingClientRect();
+    tree.classList.add('shake');
+    if (navigator.vibrate) navigator.vibrate([40, 30, 40, 30, 40]);
+}
+
 
 function drawTree() {
     cancelAnimationFrame(animationId);
@@ -31,6 +40,7 @@ function drawTree() {
         return;
     }
 
+    tree.classList.remove('shake');
     spiral.style.strokeDashoffset = length;
     star.setAttribute('visibility', 'hidden');
     star.setAttribute('fill-opacity', '0');
@@ -51,6 +61,7 @@ function drawTree() {
             done = p === 1;
         }
         if (!done) animationId = requestAnimationFrame(drawFrame);
+        else shakeTree();
     }
     animationId = requestAnimationFrame(drawFrame);
 }

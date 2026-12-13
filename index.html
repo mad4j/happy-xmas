@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Un albero di Natale disegnato a spirale">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12z' fill='%23d5a12b'/%3E%3Cpath d='M32 24L12 56h40z' fill='%23287743'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12z' fill='%23d5a12b'/%3E%3C/svg%3E">
     <title>Buon Natale</title>
     <style>
         * { box-sizing: border-box; }
@@ -24,6 +24,19 @@
             padding: 1rem;
             text-align: center;
         }
+        .formula {
+            margin: 0 0 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0); }
+            20% { transform: translate(-4px, 1px) rotate(-1deg); }
+            40% { transform: translate(4px, -1px) rotate(1deg); }
+            60% { transform: translate(-3px, 1px) rotate(-0.7deg); }
+            80% { transform: translate(3px, -1px) rotate(0.7deg); }
+        }
+        svg.shake { animation: shake 0.5s ease-in-out; }
         svg {
             display: block;
             width: min(85vw, 48vh, 500px);
@@ -34,6 +47,7 @@
 </head>
 <body>
     <main>
+        <p class="formula">x = 155t·sin(14πt), y = 90 + 390t + 28t·cos(14πt), t ∈ [0, 1]</p>
         <svg viewBox="0 0 400 570" role="img" aria-label="Un albero di Natale disegnato con una spirale verde e una stella dorata">
                         <path id="spiral" fill="none" stroke="#287743" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
             <path id="star" d="M200 25 L207 46 L229 46 L211 59 L218 80 L200 67 L182 80 L189 59 L171 46 L193 46 Z" fill="#d5a12b" fill-opacity="0" stroke="#d5a12b" stroke-width="2" stroke-linejoin="round" visibility="hidden"/>
