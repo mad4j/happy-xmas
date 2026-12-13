@@ -15,6 +15,7 @@
             margin: 0;
             -webkit-text-size-adjust: 100%;
             display: flex;
+            align-items: center;
             align-items: safe center;
             justify-content: center;
             font-family: Arial, sans-serif;
@@ -29,7 +30,7 @@
         .formula {
             margin: 0 0 1rem;
             font-family: 'Courier New', monospace;
-            font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+            font-size: clamp(1rem, 4.4vw, 1.6rem);
         }
         @keyframes shake {
             0%, 100% { transform: translate(0, 0) rotate(0); }
@@ -56,8 +57,8 @@
         }
         @media (max-width: 480px) {
             main { padding-left: 0.5rem; padding-right: 0.5rem; }
-            .formula { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
-            svg { width: min(94vw, 55dvh); }
+            .formula { margin-bottom: 1rem; overflow-wrap: anywhere; font-size: clamp(1rem, 4.6vw, 1.3rem); }
+            svg { width: min(94vw, 55vh); width: min(94vw, 55dvh); }
         }
         @media (orientation: landscape) and (max-height: 500px) {
             .formula { display: none; }
