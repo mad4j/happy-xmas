@@ -21,15 +21,25 @@ const starLength = star.getTotalLength();
 star.style.strokeDasharray = starLength;
 const tree = document.querySelector('svg');
 let animationId;
+// un impulso ogni 100 ms, come le oscillazioni dell'animazione "shake"
+const shakeVibration = [40, 60, 40, 60, 30, 70, 30];
+
+function vibrate(pattern) {
+    if (!navigator.vibrate) return;
+    // Chrome blocca la vibrazione finché l'utente non ha toccato la pagina
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    navigator.vibrate(pattern);
+}
 
 function shakeTree() {
+    if (reducedMotion.matches) return;
     tree.classList.remove('shake');
     void tree.getBoundingClientRect();
     tree.classList.add('shake');
     star.classList.remove('twinkle');
     void star.getBoundingClientRect();
     star.classList.add('twinkle');
-    if (navigator.vibrate) navigator.vibrate([40, 30, 40, 30, 40]);
+    vibrate(shakeVibration);
 }
 
 
@@ -73,5 +83,6 @@ function drawTree() {
     animationId = requestAnimationFrame(drawFrame);
 }
 
+tree.addEventListener('click', shakeTree);
 reducedMotion.addEventListener('change', drawTree);
 drawTree();
